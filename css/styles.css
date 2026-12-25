@@ -433,3 +433,8 @@ body.torch-on #torch{opacity:var(--dark,0)}
 .spec-icon{width:44px;height:44px;flex:none;color:var(--accent);margin-top:2px;overflow:visible}
 .spec-icon .ink{stroke-width:1.8}
 .found .spec-icon{filter:drop-shadow(0 0 4px rgba(63,208,192,.6))}
+
+/* identified stamp */
+.ident{margin-left:auto;font-size:9.5px;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:1px 7px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:rotate(-6deg) scale(1.8);transition:opacity .2s .5s,transform .35s cubic-bezier(.3,1.6,.5,1) .5s}
+.found .ident{opacity:1;transform:rotate(-6deg) scale(1)}
