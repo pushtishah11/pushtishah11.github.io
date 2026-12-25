@@ -288,3 +288,12 @@ body.torch-on #torch{opacity:var(--dark,0)}
 .card.just-found{animation:biolum 1.2s ease-out}
 @keyframes biolum{0%{box-shadow:0 0 0 0 rgba(63,208,192,.7),0 0 0 0 rgba(63,208,192,.4)}100%{box-shadow:0 0 0 1px rgba(63,208,192,.08),0 0 38px -12px rgba(63,208,192,.55)}}
 
+/* ---------- basketball easter egg ---------- */
+.shoot-btn{align-self:flex-start;font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;margin-bottom:14px}
+.shoot-btn:hover{border-color:var(--accent-dim)}
+.shoot-btn span{color:var(--faint);margin-left:6px}
+.hoop{position:fixed;z-index:60;width:90px;pointer-events:none;transition:opacity .3s}
+.ball{position:fixed;z-index:61;width:34px;height:34px;pointer-events:none;font-size:30px;line-height:34px;text-align:center}
+.swish{position:fixed;z-index:62;font-family:var(--display);font-weight:700;font-size:22px;color:var(--accent);pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.swish.miss{color:#e0b04f}
+

@@ -72,7 +72,7 @@ function typeLine(html,cmd,done){
 
 function goto(h,print,after){print('<span class="m">opening ~'+h.replace('#/','/')+'…</span>');setTimeout(()=>{navigate(h);after&&after();},350);}
 const CMDS={
-  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">ascend</span>      - back to the surface\n  <span class="c">torch</span>       - toggle your dive light\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">clear</span>       - clear terminal'),
+  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">ascend</span>      - back to the surface\n  <span class="c">torch</span>       - toggle your dive light\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">shoot</span>       - take a shot\n  <span class="c">clear</span>       - clear terminal'),
   whoami:(p)=>p('Pushti Shah, AI engineer. Math–CS @ UC San Diego \'27. I build retrieval systems, ML pipelines, and products that ship.'),
   now:(p)=>p('<span class="p">Tutor, DSC 198 @ UC San Diego</span>, Fall 2026 to present. Previously AI Engineering Intern @ Paramount / CBS News (NYC, summer 2026).'),
   home:(p,after)=>goto('#/',p,after),
@@ -90,7 +90,8 @@ const CMDS={
   'sudo hire pushti':(p)=>p('<span class="m">[sudo] password for recruiter: ********</span>\n<span class="p">access granted.</span> sending offer letter to pushah@ucsd.edu…'),
   ascend:(p)=>{p('<span class="m">ascending slowly… safety stop at 5 m</span>');ascend();},
   torch:(p)=>{p(setTorch()?'torch on. move your cursor around down deep.':'torch off.');},
-  warriors:(p)=>p('Dub Nation forever. Go Warriors! 🏀'),
+  warriors:(p)=>p('Dub Nation forever. Go Warriors! 🏀 (try `shoot`)'),
+  shoot:(p)=>{const m=shoot(null);p(m?'<span class="p">swish.</span> '+fgText()+' (underwater, no less)':'<span class="m">rimmed out.</span> '+fgText()+'. run it back?');},
   dive:(p)=>{
     const steps=['<span class="m">checking gear… tank ok, regulator ok</span>','descending…','  5 m  · sunlight starts to fade','  10 m · it gets colder and quieter','  18 m · max depth for Open Water. stay calm, breathe slow','<span class="p">ascending slowly… surface. all good.</span>'];
     steps.forEach((s,i)=>setTimeout(()=>p(s),reduced?0:i*450));
@@ -333,6 +334,46 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   else{clearTimeout(seen.get(e.target));}
 }),{threshold:.75});
 specs.forEach(c=>io.observe(c));
+
+/* ---------- hoops easter egg ---------- */
+let att=+(localStorage.getItem('fgA')||0),mk=+(localStorage.getItem('fgM')||0);
+function fgText(){return mk+'/'+att;}
+const fgEl=$('fg');
+function showFg(){if(fgEl)fgEl.textContent=fgText()+(att?' · '+Math.round(mk/att*100)+'%':'');}
+showFg();
+const HOOP='<svg viewBox="0 0 90 80"><rect x="10" y="0" width="70" height="44" rx="3" fill="rgba(255,255,255,.12)" stroke="#e0eaec" stroke-width="2"/><rect x="32" y="16" width="26" height="20" fill="none" stroke="#e0eaec" stroke-width="2"/><g stroke="#e0eaec" stroke-width="1.4" opacity=".8"><path d="M27 46 L33 74 M37 46 L39 74 M45 46 L45 74 M53 46 L51 74 M63 46 L57 74 M30 58 H60 M33 70 H57"/></g><ellipse cx="45" cy="46" rx="20" ry="4" fill="none" stroke="#f08a3c" stroke-width="3.5"/></svg>';
+function shoot(fromEl){
+  const make=Math.random()<.62;
+  att++;if(make)mk++;
+  localStorage.setItem('fgA',att);localStorage.setItem('fgM',mk);
+  showFg();
+  const r=fromEl?fromEl.getBoundingClientRect():{left:60,top:innerHeight-120,width:0};
+  const sx=r.left+r.width/2,sy=r.top;
+  const hx=Math.min(innerWidth-70,sx+(innerWidth>700?300:120)),hy=Math.max(110,sy-240);
+  const label=document.createElement('div');label.className='swish'+(make?'':' miss');
+  label.textContent=make?'swish.':'rimmed out.';
+  label.style.left=(hx-40)+'px';label.style.top=(hy-70)+'px';
+  if(reduced){document.body.appendChild(label);setTimeout(()=>label.remove(),1400);return make;}
+  const hoop=document.createElement('div');hoop.className='hoop';hoop.innerHTML=HOOP;
+  hoop.style.left=(hx-45)+'px';hoop.style.top=(hy-46)+'px';
+  const ball=document.createElement('div');ball.className='ball';ball.textContent='🏀';
+  document.body.append(hoop,ball);
+  const ex=make?hx:hx+(Math.random()<.5?-22:22),ey=hy-10,apex=170,frames=[];
+  for(let k=0;k<=24;k++){const u=k/24;frames.push({transform:'translate('+(sx+(ex-sx)*u-17)+'px,'+(sy+(ey-sy)*u-4*apex*u*(1-u)-17)+'px) rotate('+(u*540)+'deg)'});}
+  const dir=ex<hx?-1:1;
+  frames.push(make?{transform:'translate('+(ex-17)+'px,'+(ey+70)+'px) rotate(600deg)',opacity:1}
+                  :{transform:'translate('+(ex-17+dir*90)+'px,'+(ey+150)+'px) rotate(700deg)',opacity:0});
+  // slower than on land: it's underwater
+  ball.animate(frames,{duration:1500,easing:'linear',fill:'forwards'}).onfinish=()=>{
+    document.body.appendChild(label);
+    if(make)burst(hx,hy+20,12);
+    setTimeout(()=>{ball.remove();hoop.style.opacity=0;label.remove();},1100);
+    setTimeout(()=>hoop.remove(),1500);
+  };
+  return make;
+}
+const shootBtn=$('shoot-btn');
+if(shootBtn)shootBtn.addEventListener('click',()=>shoot(shootBtn));
 
 /* ---------- boot ---------- */
 measure();update();
