@@ -1,24 +1,50 @@
-/* ---------- router ---------- */
+/* =========================================================
+   pushti's dive: one continuous descent from surface to seafloor
+   ========================================================= */
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const MAX_DEPTH=18; // open water limit
+
+/* ---------- sections & zones ---------- */
 const routes={'/':'p-home','/about':'p-about','/experience':'p-exp','/projects':'p-proj','/skills':'p-skills','/beyond':'p-beyond','/contact':'p-contact'};
-const DEPTH={'p-home':0,'p-about':3,'p-exp':6,'p-proj':9,'p-skills':12,'p-beyond':15,'p-contact':17};
+const hashOf=Object.fromEntries(Object.entries(routes).map(([h,id])=>[id,'#'+h]));
+// [depth m, zone name]
+const ZONE={'p-home':[0,'surface'],'p-about':[3,'sunlight zone'],'p-exp':[6,'the reef'],'p-proj':[9,'drop-off'],'p-skills':[12,'blue water'],'p-beyond':[15,'twilight'],'p-contact':[18,'seafloor']};
+const ids=Object.values(routes);
+const sections=ids.map(id=>document.getElementById(id));
+
+// zone tag above each heading
+sections.forEach(sec=>{
+  if(sec.id==='p-home')return;
+  const [d,name]=ZONE[sec.id];
+  const t=document.createElement('div');t.className='zone-tag';
+  t.innerHTML=String(d).padStart(2,'0')+' m · <b>'+name+'</b>';
+  sec.querySelector('.wrap').prepend(t);
+});
+
+/* ---------- router: hashes scroll to depth ---------- */
+let firstRoute=true;
 function route(){
-  const h=(location.hash.replace('#','')||'/');
-  const id=routes[h]||'p-home';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
-  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('on',a.dataset.r===h));
-  document.body.classList.toggle('home',id==='p-home');
-  window.pageBase=DEPTH[id]||0;
-  if(window.updateDepth)window.updateDepth();
-  window.scrollTo({top:0,behavior:'auto'});
+  const h=location.hash.replace('#','')||'/';
+  const id=routes[h];
+  if(!id){firstRoute=false;return;}
+  if(firstRoute&&h==='/'){firstRoute=false;return;}
+  document.getElementById(id).scrollIntoView({behavior:(firstRoute||reduced)?'auto':'smooth'});
+  firstRoute=false;
 }
+function navigate(h){ if(location.hash===h||(h==='#/'&&!location.hash)) route(); else location.hash=h; }
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#/"]');
+  if(!a||e.metaKey||e.ctrlKey)return;
+  e.preventDefault();navigate(a.getAttribute('href'));
+});
 route();
 
 /* ---------- terminal ---------- */
 const out=document.getElementById('term-out');
 const input=document.getElementById('term-input');
 const P='<span class="p">➜</span> <span class="c">~</span> ';
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function lineTo(el,html){const d=document.createElement('div');d.className='term-line';d.innerHTML=html;el.appendChild(d);el.scrollTop=el.scrollHeight;}
 function line(html){lineTo(out,html);}
@@ -33,7 +59,7 @@ function typeLine(html,cmd,done){
   },55);
 }
 
-function goto(h,print,after){print('<span class="m">opening ~'+h.replace('#/','/')+'…</span>');setTimeout(()=>{location.hash=h;after&&after();},350);}
+function goto(h,print,after){print('<span class="m">opening ~'+h.replace('#/','/')+'…</span>');setTimeout(()=>{navigate(h);after&&after();},350);}
 const CMDS={
   help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">clear</span>       - clear terminal'),
   whoami:(p)=>p('Pushti Shah, AI engineer. Math–CS @ UC San Diego \'27. I build retrieval systems, ML pipelines, and products that ship.'),
@@ -126,13 +152,65 @@ if(!reduced){
 }
 
 
-/* ---------- depth gauge ---------- */
-const depthEl=document.getElementById('depth-n');
-window.updateDepth=function(){
-  if(!depthEl)return;
-  const d=Math.min(18,(window.pageBase||0)+window.scrollY/70);
-  depthEl.textContent=d.toFixed(1);
-};
-let depthTick=false;
-window.addEventListener('scroll',()=>{if(!depthTick){depthTick=true;requestAnimationFrame(()=>{window.updateDepth();depthTick=false;});}},{passive:true});
-window.updateDepth();
+
+/* ---------- dive engine ---------- */
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const navLinks=[...document.querySelectorAll('.nav-links a')];
+const critters=[...document.querySelectorAll('.critter')];
+const hooks=[],resizers=[]; // features register here
+
+let tops=[],depth=0,maxDepth=0,curIdx=0;
+function measure(){tops=sections.map(s=>s.getBoundingClientRect().top+scrollY);}
+
+function computeDepth(){
+  const vh=innerHeight,max=root.scrollHeight-vh,y=scrollY;
+  if(y>=max-2)return [MAX_DEPTH,sections.length-1];
+  const pos=y+vh*.35;
+  let i=0;while(i<tops.length-1&&pos>=tops[i+1])i++;
+  const d0=ZONE[ids[i]][0];
+  const last=i===tops.length-1;
+  const d1=last?MAX_DEPTH:ZONE[ids[i+1]][0];
+  const f=i===0?y/Math.max(1,tops[1]-vh*.35):(pos-tops[i])/Math.max(1,(last?max+vh*.35:tops[i+1])-tops[i]);
+  return [d0+(d1-d0)*Math.min(1,Math.max(0,f)),i];
+}
+
+// water colour by depth
+const STOPS=[[0,[20,98,122]],[.2,[13,68,88]],[.5,[8,42,58]],[.8,[4,20,30]],[1,[2,8,14]]];
+function water(t){
+  for(let k=1;k<STOPS.length;k++){
+    if(t<=STOPS[k][0]){const [a,ca]=STOPS[k-1],[b,cb]=STOPS[k];const u=(t-a)/(b-a);
+      return 'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*u)).join(',')+')';}
+  }
+  return 'rgb(2,8,14)';
+}
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+function update(){
+  [depth,curIdx]=computeDepth();
+  maxDepth=Math.max(maxDepth,depth);
+  const t=depth/MAX_DEPTH;
+  root.style.setProperty('--water',water(t));
+  root.style.setProperty('--glow',(.35*(1-t)**2).toFixed(3));
+  root.style.setProperty('--ray',(.5*(1-t)**1.5).toFixed(3));
+  root.style.setProperty('--bub',(1-t*.6).toFixed(3));
+  root.style.setProperty('--fish',clamp(1-Math.abs(depth-5)/5).toFixed(3));
+  root.style.setProperty('--dark',clamp((depth-12)/4).toFixed(3));
+  const h=hashOf[ids[curIdx]].replace('#','');
+  navLinks.forEach(a=>a.classList.toggle('on',a.dataset.r===h));
+  if(!reduced){
+    critters.forEach(c=>{const r=c.parentElement.getBoundingClientRect();c.style.setProperty('--cx',(r.top/innerHeight*-90).toFixed(1)+'px');});
+  }
+  hooks.forEach(fn=>fn());
+}
+let tick=false;
+function onScroll(){if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false;});}}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{measure();resizers.forEach(fn=>fn());update();});
+addEventListener('load',()=>{measure();update();});
+
+// depth pill
+hooks.push(()=>{$('depth-n').textContent=depth.toFixed(1);});
+
+/* ---------- boot ---------- */
+measure();update();
