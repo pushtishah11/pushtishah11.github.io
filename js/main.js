@@ -309,13 +309,12 @@ addEventListener('pointermove',e=>{
 hooks.push(()=>{if(!tipShown&&finePointer&&depth>13&&!torchOn){tipShown=true;say("it's getting dark down here. try the torch",5000);}});
 
 /* ---------- specimens: projects you discover on the way down ---------- */
-const specs=[...document.querySelectorAll('#p-proj .card')];
+const specs=[...document.querySelectorAll('#p-proj .specimen')];
 const specEl=$('spec-n');
 let found=0;
 specEl.textContent='0/'+specs.length;
 specs.forEach((c,i)=>{
-  const tag=document.createElement('span');tag.className='spec-id';tag.textContent='SP-'+String(i+1).padStart(2,'0');
-  c.appendChild(tag);
+  c.querySelector('.spec-no').textContent='SP-'+String(i+1).padStart(2,'0');
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left)+'px');c.style.setProperty('--gy',(e.clientY-r.top)+'px');});
   c.addEventListener('pointerenter',()=>discover(c));
 });

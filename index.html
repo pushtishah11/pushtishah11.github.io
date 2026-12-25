@@ -217,82 +217,125 @@
     <div class="eyebrow">$ ls ~/projects</div>
     <svg class='critter c-fish' viewBox='0 0 220 120' fill='currentColor' aria-hidden='true' focusable='false'><g transform='translate(10 10) scale(1)'><path d='M10 30 C30 5 80 5 100 30 C80 55 30 55 10 30Z'/><path d='M96 30 L120 10 L120 50Z'/><path d='M50 8 C58 -2 70 0 74 10Z'/><circle cx='30' cy='26' r='3.4' fill='#06111a'/></g><g transform='translate(95 55) scale(0.7)'><path d='M10 30 C30 5 80 5 100 30 C80 55 30 55 10 30Z'/><path d='M96 30 L120 10 L120 50Z'/><path d='M50 8 C58 -2 70 0 74 10Z'/><circle cx='30' cy='26' r='3.4' fill='#06111a'/></g><g transform='translate(60 85) scale(0.5)'><path d='M10 30 C30 5 80 5 100 30 C80 55 30 55 10 30Z'/><path d='M96 30 L120 10 L120 50Z'/><path d='M50 8 C58 -2 70 0 74 10Z'/><circle cx='30' cy='26' r='3.4' fill='#06111a'/></g></svg>
     <h1>Projects</h1>
-    <div class="bento" style="margin-top:30px">
-      <div class="card s3">
-        <div class="k">sports ml · live</div>
-        <h3>NBA Game Predictor</h3>
-        <p>Picks NBA winners from team strength, recent form, rest and who's actually playing. Trained on ~15,700 games and tested walk-forward: 66.5% correct on unseen seasons vs 56.0% for always picking the home team. Adding player availability was the biggest single gain, and a live site tracks its record against Vegas (still 67.7%).</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Elo</span><span class="tag">Logistic regression</span></div>
-        <p><a href="https://pushtishah11.github.io/nba-game-predictor/" target="_blank" rel="noopener">Today's picks →</a> &nbsp;·&nbsp; <a href="https://pushtishah11.github.io/nba-game-predictor/writeup.html" target="_blank" rel="noopener">Write-up →</a> &nbsp;·&nbsp; <a href="https://github.com/pushtishah11/nba-game-predictor" target="_blank" rel="noopener">GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">recsys · computer vision</div>
-        <h3>Visually-Aware Fashion Recommender</h3>
-        <p>Does knowing what a product looks like improve clothing recommendations? Combines BPR collaborative filtering with CLIP image embeddings on Amazon fashion data. Images help most for rarely bought items, where CLIP is the only model above random, while adding visual weight costs top-10 accuracy. Results hold across five seeds. Ships as Closet, a demo where you search by text or photo.</p>
-        <div class="tags"><span class="tag">PyTorch</span><span class="tag">CLIP</span><span class="tag">BPR / VBPR</span><span class="tag">Streamlit</span></div>
-        <p><a href="https://closet-fashion-recommender.streamlit.app" target="_blank" rel="noopener">Try Closet →</a> &nbsp;·&nbsp; <a href="https://github.com/pushtishah11/visual-fashion-recommender" target="_blank" rel="noopener">GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">rag · ocr · retrieval</div>
-        <h3>AI Search Engine for Document Parsing</h3>
-        <p>Modular RAG pipelines processing 200+ page mortgage documents: Tesseract/PaddleOCR extraction, PyMuPDF parsing, LlamaIndex + Faiss retrieval. 15% faster processing, zero errors on key document insights.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Faiss</span><span class="tag">LlamaIndex</span><span class="tag">OCR</span></div>
-      </div>
-      <div class="card s3">
-        <div class="k">full-stack · health</div>
-        <h3>Thyma: Hormonal Health Record</h3>
-        <p>A health record for people with PCOS and thyroid conditions. Symptoms, irregular cycles, labs, meds and food live in one place and turn into a one-page summary a doctor can read in two minutes. Lab reports go through PyMuPDF and Tesseract, with an LLM copying result rows that are checked in code. Never diagnoses, only describes what you logged. In active development.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">OCR</span></div>
-        <p><a href="https://github.com/pushtishah11/thyma" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">probabilistic ml</div>
-        <h3>Leicester City 2015–16: Soccer Analytics</h3>
-        <p>Monte Carlo simulations (10,000+ runs) with xG data and Poisson/GLM regression to estimate title probabilities, and counterfactuals showing why standard ML underpredicts outlier seasons.</p>
-        <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Monte Carlo</span><span class="tag">Pandas</span></div>
-        <p><a href="https://github.com/pushtishah11/epl-ml-article" target="_blank" rel="noopener">View on GitHub →</a> &nbsp;·&nbsp; <a href="https://medium.com/@tritonball/5000-1-how-data-science-explains-and-fails-to-explain-leicester-citys-miracle-da561bded146" target="_blank" rel="noopener">Read the article →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">automation</div>
-        <h3>Networking Follow-Up Automation</h3>
-        <p>An AI workflow that turns meeting notes into a personalized follow-up with Gemini and a structured output parser, logs the contact to Sheets, and saves a Gmail draft so a human reviews before anything is sent.</p>
-        <div class="tags"><span class="tag">n8n</span><span class="tag">Google Gemini</span><span class="tag">Gmail API</span><span class="tag">Google Sheets API</span></div>
-        <p><a href="https://github.com/pushtishah11/networking-followup-automation-n8n" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">browser tooling</div>
-        <h3>AutoTask: Chrome Extension</h3>
-        <p>A Chrome extension for automating repetitive browser tasks and workflows directly where they happen.</p>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome APIs</span></div>
-      </div>
-      <div class="card s3">
-        <div class="k">writing</div>
-        <h3>On ML Infrastructure (Medium)</h3>
-        <p>Technical writing on serving LLMs, including a deep-dive on vLLM and high-throughput inference.</p>
-        <div class="tags"><span class="tag">vLLM</span><span class="tag">Inference</span><span class="tag">Writing</span></div>
-        <p><a href="https://medium.com/@pushah_56500/vllm-and-the-new-bottleneck-in-ai-why-inference-efficiency-now-matters-more-than-model-size-7bb2ff7be974" target="_blank" rel="noopener">Read on Medium →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">systems · networking</div>
-        <h3>HTTP Chat Server in C</h3>
-        <p>A minimal HTTP chat server written in C using low-level socket programming. Supports posting messages and reacting to chats.</p>
-        <div class="tags"><span class="tag">C</span><span class="tag">Sockets</span><span class="tag">HTTP</span></div>
-        <p><a href="https://github.com/pushtishah11/http-chat-server-c" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">security</div>
-        <h3>SHA-256 Password Cracker</h3>
-        <p>A brute-force password cracker in C using SHA-256 and OpenSSL.</p>
-        <div class="tags"><span class="tag">C</span><span class="tag">OpenSSL</span><span class="tag">SHA-256</span></div>
-        <p><a href="https://github.com/pushtishah11/sha256-pwcrack-c" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </div>
-      <div class="card s3">
-        <div class="k">nlp · clustering</div>
-        <h3>Skill Clustering Engine</h3>
-        <p>Sentence-BERT embeddings + HDBSCAN clustering to normalize and group semantically similar skills (e.g. React, ReactJS, React.js) from resumes and job postings into a structured taxonomy. Built during an internship.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Sentence-BERT</span><span class="tag">HDBSCAN</span></div>
-        <p><a href="https://github.com/pushtishah11/skill-clustering-engine" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </div>
+    <p class="sub field-note">11 specimens live at the drop-off. Your dive computer logs each one you find; the three biggest are up front.</p>
+    <div class="guide">
+      <article class="specimen feat">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Predictor nbaensis</i></div>
+          <div class="k">sports ml · live</div>
+          <h3>NBA Game Predictor</h3>
+          <p>Picks NBA winners from team strength, recent form, rest and who's actually playing. Trained on ~15,700 games and tested walk-forward, so every season is scored by a model that never saw it. Player availability was the biggest single gain. Vegas is still better (67.7%), and the site says so.</p>
+          <dl class="spec-facts">
+            <div class="size"><dt>size</dt><dd><b>66.5%</b> <small>picked right on unseen seasons · home-team baseline 56%</small></dd></div>
+            <div><dt>habitat</dt><dd>Python · scikit-learn · Elo · logistic regression</dd></div>
+            <div><dt>status</dt><dd>live, tracking its record vs Vegas</dd></div>
+          </dl>
+          <p class="spec-links"><a href="https://pushtishah11.github.io/nba-game-predictor/" target="_blank" rel="noopener">Today's picks →</a> &nbsp;·&nbsp; <a href="https://pushtishah11.github.io/nba-game-predictor/writeup.html" target="_blank" rel="noopener">Write-up →</a> &nbsp;·&nbsp; <a href="https://github.com/pushtishah11/nba-game-predictor" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+      <article class="specimen feat">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Medusa vestiaria</i></div>
+          <div class="k">recsys · computer vision</div>
+          <h3>Visually-Aware Fashion Recommender</h3>
+          <p>Does knowing what a product looks like improve clothing recommendations? BPR collaborative filtering plus CLIP image embeddings on Amazon fashion data. Images help most for rarely bought items and cost some top-10 accuracy; the result holds across five seeds. Ships as Closet, where you search by text or photo.</p>
+          <dl class="spec-facts">
+            <div class="size"><dt>size</dt><dd><b>0.60 AUC</b> <small>on rarely bought items, where plain CF scores 0.24 (0.5 is random)</small></dd></div>
+            <div><dt>habitat</dt><dd>PyTorch · CLIP · BPR / VBPR · Streamlit</dd></div>
+            <div><dt>status</dt><dd>live demo</dd></div>
+          </dl>
+          <p class="spec-links"><a href="https://closet-fashion-recommender.streamlit.app" target="_blank" rel="noopener">Try Closet →</a> &nbsp;·&nbsp; <a href="https://github.com/pushtishah11/visual-fashion-recommender" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+      <article class="specimen feat">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Hippocampus thymae</i></div>
+          <div class="k">full-stack · health</div>
+          <h3>Thyma: Hormonal Health Record</h3>
+          <p>A health record for people with PCOS and thyroid conditions. Symptoms, irregular cycles, labs, meds and food live in one place. Lab reports go through PyMuPDF and Tesseract, with an LLM copying result rows that are checked in code. It never diagnoses, only describes what you logged.</p>
+          <dl class="spec-facts">
+            <div class="size"><dt>size</dt><dd><b>2 min</b> <small>to read the one-page doctor summary</small></dd></div>
+            <div><dt>habitat</dt><dd>React · TypeScript · FastAPI · PostgreSQL · OCR</dd></div>
+            <div><dt>status</dt><dd>in active development</dd></div>
+          </dl>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/thyma" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+    </div>
+    <h2 class="tray-h">the specimen tray <span>smaller finds from the same reef</span></h2>
+    <div class="tray">
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Lanterna documentum</i></div>
+          <h3>AI Search Engine for Document Parsing</h3>
+          <p>RAG over 200+ page mortgage documents: OCR, PyMuPDF parsing, LlamaIndex + Faiss retrieval. 15% faster processing.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Faiss</span><span class="tag">LlamaIndex</span><span class="tag">OCR</span></div>
+          
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Vulpes improbabilis</i></div>
+          <h3>Leicester City 2015–16: Soccer Analytics</h3>
+          <p>10,000+ Monte Carlo seasons with xG and Poisson/GLM regression, and why standard ML underpredicts outlier seasons.</p>
+          <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Monte Carlo</span><span class="tag">Pandas</span></div>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/epl-ml-article" target="_blank" rel="noopener">GitHub →</a> &nbsp;·&nbsp; <a href="https://medium.com/@tritonball/5000-1-how-data-science-explains-and-fails-to-explain-leicester-citys-miracle-da561bded146" target="_blank" rel="noopener">Article →</a></p>
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Octopus followupus</i></div>
+          <h3>Networking Follow-Up Automation</h3>
+          <p>Meeting notes in, a Gemini-drafted follow-up out: logs the contact to Sheets and saves a Gmail draft so a human reviews it first.</p>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">Gemini</span><span class="tag">Gmail API</span><span class="tag">Sheets API</span></div>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/networking-followup-automation-n8n" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Cancer automatus</i></div>
+          <h3>AutoTask: Chrome Extension</h3>
+          <p>Automates repetitive browser tasks and workflows right where they happen.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome APIs</span></div>
+          
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Nautilus inferentia</i></div>
+          <h3>On ML Infrastructure (Medium)</h3>
+          <p>A deep-dive on vLLM and why inference efficiency now matters more than model size.</p>
+          <div class="tags"><span class="tag">vLLM</span><span class="tag">Inference</span><span class="tag">Writing</span></div>
+          <p class="spec-links"><a href="https://medium.com/@pushah_56500/vllm-and-the-new-bottleneck-in-ai-why-inference-efficiency-now-matters-more-than-model-size-7bb2ff7be974" target="_blank" rel="noopener">Read →</a></p>
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Echinus socketus</i></div>
+          <h3>HTTP Chat Server in C</h3>
+          <p>A minimal HTTP chat server on raw sockets: post messages and react to chats.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">Sockets</span><span class="tag">HTTP</span></div>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/http-chat-server-c" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Caridea brutus</i></div>
+          <h3>SHA-256 Password Cracker</h3>
+          <p>A brute-force password cracker in C using SHA-256 and OpenSSL.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">OpenSSL</span><span class="tag">SHA-256</span></div>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/sha256-pwcrack-c" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
+      <article class="specimen row">
+        <div class="spec-body">
+          <div class="spec-tag"><span class="spec-no">SP</span><i class="sci">Corallium taxonomicum</i></div>
+          <h3>Skill Clustering Engine</h3>
+          <p>Sentence-BERT + HDBSCAN that folds React, ReactJS and React.js into one clean skill taxonomy. Built during an internship.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Sentence-BERT</span><span class="tag">HDBSCAN</span></div>
+          <p class="spec-links"><a href="https://github.com/pushtishah11/skill-clustering-engine" target="_blank" rel="noopener">GitHub →</a></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
