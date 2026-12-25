@@ -375,5 +375,25 @@ function shoot(fromEl){
 const shootBtn=$('shoot-btn');
 if(shootBtn)shootBtn.addEventListener('click',()=>shoot(shootBtn));
 
+/* ---------- the visitor's dive log ---------- */
+const logbook=$('logbook');
+let logVisible=false;
+$('lb-date').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+function fillLog(){
+  $('lb-time').textContent=Math.floor(bottom/60)+':'+String(bottom%60).padStart(2,'0');
+  $('lb-depth').textContent=maxDepth.toFixed(1)+' m';
+  $('lb-spec').textContent=found+'/'+specs.length;
+  $('lb-shots').textContent=fgText();
+  const miss=specs.length-found;
+  $('lb-note').textContent=miss===0
+    ?"full survey. you've seen everything down here, so the only thing left is to say hi."
+    :'you swam past '+miss+' specimen'+(miss>1?'s':'')+' on the way down. they\u2019re back at the drop-off (9 m), or just ask me about them.';
+}
+new IntersectionObserver(es=>es.forEach(e=>{
+  logVisible=e.isIntersecting;
+  if(logVisible){fillLog();setTimeout(()=>logbook.classList.add('stamped'),500);}
+}),{threshold:.5}).observe(logbook);
+setInterval(()=>{if(logVisible)fillLog();},1000);
+
 /* ---------- boot ---------- */
 measure();update();

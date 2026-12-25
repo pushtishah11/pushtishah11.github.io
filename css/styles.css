@@ -297,3 +297,25 @@ body.torch-on #torch{opacity:var(--dark,0)}
 .swish{position:fixed;z-index:62;font-family:var(--display);font-weight:700;font-size:22px;color:var(--accent);pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .swish.miss{color:#e0b04f}
 
+/* ---------- seafloor ---------- */
+#p-contact{padding-bottom:180px;overflow:hidden}
+.kelp{position:absolute;left:0;right:0;bottom:0;width:100%;height:260px;pointer-events:none;opacity:.8}
+.kelp path{transform-box:fill-box;transform-origin:50% 100%;animation:kelp 6s ease-in-out infinite alternate}
+.kelp .k2{animation-duration:8s;animation-delay:-2s}
+@keyframes kelp{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+@media (max-width:760px){.kelp{opacity:.35}}
+
+/* ---------- dive log ---------- */
+.logbook{position:relative;margin-top:44px;max-width:560px;border:1px dashed rgba(142,197,240,.35);border-radius:var(--r);padding:20px 22px;
+  background:repeating-linear-gradient(0deg,rgba(142,197,240,.04) 0 1px,transparent 1px 28px),rgba(6,20,28,.8);font-family:var(--mono)}
+.lb-head{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.14em;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.lb-head span:first-child{color:var(--cyan)}
+.lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:14px}
+.lb-grid span{display:block;font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em}
+.lb-grid b{font-size:22px;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.lb-note{margin-top:14px;font-size:12.5px;color:var(--muted);max-width:40ch}
+.lb-stamp{position:absolute;right:20px;bottom:18px;width:78px;height:78px;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:11px;line-height:1.3;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;transform:rotate(-14deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.logbook.stamped .lb-stamp{opacity:.85;transform:rotate(-14deg) scale(1)}
+@media (max-width:480px){.lb-stamp{width:62px;height:62px;font-size:9.5px;right:12px;top:44px;bottom:auto}}
+
