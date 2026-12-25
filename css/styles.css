@@ -452,3 +452,16 @@ body.court-open{overflow:hidden}
 .ident{margin-left:auto;font-size:9.5px;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:1px 7px;letter-spacing:.14em;text-transform:uppercase;
   opacity:0;transform:rotate(-6deg) scale(1.8);transition:opacity .2s .5s,transform .35s cubic-bezier(.3,1.6,.5,1) .5s}
 .found .ident{opacity:1;transform:rotate(-6deg) scale(1)}
+
+/* ---------- specimen sticker strip ---------- */
+.dc-strip{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:1px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.sticker{display:flex;align-items:center;justify-content:center;padding:1px;background:none;border:0;border-radius:5px;cursor:pointer;color:var(--faint);line-height:0}
+.sticker:hover{background:rgba(63,208,192,.1)}
+.sticker svg{overflow:visible}
+.sticker .ink{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke;stroke-dasharray:none;opacity:.45;animation:none}
+.sticker.lit{color:var(--accent)}
+.sticker.lit .ink{opacity:1}
+.sticker.lit svg{filter:drop-shadow(0 0 3px rgba(63,208,192,.7));animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(1.8)}to{transform:none}}
+@media (max-width:640px){.dc-strip{display:none}}
+@media (prefers-reduced-motion:reduce){.sticker.lit svg{animation:none}}

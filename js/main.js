@@ -323,10 +323,27 @@ function discover(c){
   c.classList.add('found','just-found');
   found++;
   specEl.textContent=found+'/'+specs.length;
+  lightStrips();
   const name=c.querySelector('h3').textContent.split(':')[0];
   say(found===specs.length?'full survey: every specimen found 🐙':'new specimen: '+name);
   if(found===specs.length)burst(innerWidth/2,innerHeight/2,26);
 }
+// sticker strip: a silhouette per specimen that lights up when found
+const strips=[];
+function buildStrip(el,size){
+  const items=specs.map((c,i)=>{
+    const src=c.querySelector('.spec-art svg,.spec-icon');
+    const b=document.createElement('button');b.type='button';b.className='sticker';
+    const name=c.querySelector('h3').textContent.split(':')[0];
+    b.setAttribute('aria-label',name+' (not found yet)');b.title=name;
+    if(src){const svg=src.cloneNode(true);svg.removeAttribute('class');svg.setAttribute('width',size);svg.setAttribute('height',size);b.appendChild(svg);}
+    b.addEventListener('click',()=>{c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
+    el.appendChild(b);return b;
+  });
+  strips.push(items);
+}
+function lightStrips(){specs.forEach((c,i)=>{const on=c.classList.contains('found');strips.forEach(items=>{const b=items[i];if(b.classList.contains('lit')!==on){b.classList.toggle('lit',on);b.setAttribute('aria-label',b.title+(on?' (found)':' (not found yet)'));}});});}
+buildStrip($('dc-strip'),13);
 const seen=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){seen.set(e.target,setTimeout(()=>discover(e.target),900));}
