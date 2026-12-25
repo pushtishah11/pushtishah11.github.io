@@ -41,6 +41,17 @@ document.addEventListener('click',e=>{
 });
 route();
 
+/* ---------- depth rail ---------- */
+const ticks=document.getElementById('rail-ticks');
+ids.forEach(id=>{
+  const [d,name]=ZONE[id];
+  const a=document.createElement('a');a.className='rail-tick';a.href=hashOf[id];a.dataset.id=id;
+  a.style.top=(d/MAX_DEPTH*100)+'%';
+  a.innerHTML='<span>'+d+' m · '+name+'</span>';
+  a.setAttribute('aria-label','Go to '+name+', '+d+' meters');
+  ticks.appendChild(a);
+});
+
 /* ---------- terminal ---------- */
 const out=document.getElementById('term-out');
 const input=document.getElementById('term-input');
@@ -61,7 +72,7 @@ function typeLine(html,cmd,done){
 
 function goto(h,print,after){print('<span class="m">opening ~'+h.replace('#/','/')+'…</span>');setTimeout(()=>{navigate(h);after&&after();},350);}
 const CMDS={
-  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">clear</span>       - clear terminal'),
+  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">ascend</span>      - back to the surface\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">clear</span>       - clear terminal'),
   whoami:(p)=>p('Pushti Shah, AI engineer. Math–CS @ UC San Diego \'27. I build retrieval systems, ML pipelines, and products that ship.'),
   now:(p)=>p('<span class="p">Tutor, DSC 198 @ UC San Diego</span>, Fall 2026 to present. Previously AI Engineering Intern @ Paramount / CBS News (NYC, summer 2026).'),
   home:(p,after)=>goto('#/',p,after),
@@ -77,6 +88,7 @@ const CMDS={
   'cat resume':(p)=>CMDS.resume(p),
   'cat resume.pdf':(p)=>CMDS.resume(p),
   'sudo hire pushti':(p)=>p('<span class="m">[sudo] password for recruiter: ********</span>\n<span class="p">access granted.</span> sending offer letter to pushah@ucsd.edu…'),
+  ascend:(p)=>{p('<span class="m">ascending slowly… safety stop at 5 m</span>');ascend();},
   warriors:(p)=>p('Dub Nation forever. Go Warriors! 🏀'),
   dive:(p)=>{
     const steps=['<span class="m">checking gear… tank ok, regulator ok</span>','descending…','  5 m  · sunlight starts to fade','  10 m · it gets colder and quieter','  18 m · max depth for Open Water. stay calm, breathe slow','<span class="p">ascending slowly… surface. all good.</span>'];
@@ -209,8 +221,23 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measure();resizers.forEach(fn=>fn());update();});
 addEventListener('load',()=>{measure();update();});
 
-// depth pill
-hooks.push(()=>{$('depth-n').textContent=depth.toFixed(1);});
+/* ---------- dive computer ---------- */
+const dc=document.querySelector('.dc');
+const depthEl=$('depth-n'),tempEl=$('temp-n'),zoneEl=$('zone-n'),diver=$('diver'),msgEl=$('dc-msg');
+const tickEls=[...document.querySelectorAll('.rail-tick')];
+hooks.push(()=>{
+  const id=ids[curIdx];
+  depthEl.textContent=depth.toFixed(1);
+  tempEl.textContent=Math.round(22-depth*.35);
+  zoneEl.textContent=ZONE[id][1];
+  diver.style.top=(depth/MAX_DEPTH*100)+'%';
+  tickEls.forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+});
+let msgT;
+function say(text,ms=2600){msgEl.textContent=text;msgEl.classList.add('show');clearTimeout(msgT);msgT=setTimeout(()=>msgEl.classList.remove('show'),ms);}
+
+function ascend(){say('ascending slowly… safety stop at 5 m',3000);window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});}
+$('ascend-btn').addEventListener('click',ascend);
 
 /* ---------- boot ---------- */
 measure();update();

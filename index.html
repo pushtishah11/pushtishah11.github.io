@@ -376,7 +376,16 @@
   </div>
 </footer>
 
-<div class="depth" aria-hidden="true">depth <b id="depth-n">0.0</b> m</div>
+<aside class="dc" aria-label="Dive computer">
+  <div class="dc-top"><span class="dc-l">depth</span><span class="dc-zone" id="zone-n">surface</span></div>
+  <div class="dc-depth"><b id="depth-n">0.0</b><small>m</small></div>
+  <div class="dc-meta"><span><span class="dc-l">temp</span> <b id="temp-n">22</b>°C</span><span><span class="dc-l">max</span> <b>18</b>m</span></div>
+  <div class="dc-msg" id="dc-msg" role="status" aria-live="polite"></div>
+  <div class="dc-btns">
+    <button type="button" id="ascend-btn">↑ ascend</button>
+  </div>
+</aside>
+<nav class="rail" aria-label="Depth rail"><div class="rail-line"><span class="diver" id="diver"></span></div><div id="rail-ticks"></div></nav>
 
 <script src="js/main.js"></script>
 </body>
