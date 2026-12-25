@@ -244,9 +244,20 @@ function ascend(){say('ascending slowly… safety stop at 5 m',3000);window.scro
 $('ascend-btn').addEventListener('click',ascend);
 
 // the way in: from the surface terminal down to the first zone
+const splash=$('splash');
+for(let i=0;i<22;i++){const b=document.createElement('i');const d=6+Math.random()*22;
+  b.style.cssText='left:'+(Math.random()*100)+'%;top:'+(30+Math.random()*70)+'%;width:'+d+'px;height:'+d+'px;animation-delay:'+(Math.random()*.5).toFixed(2)+'s';
+  splash.appendChild(b);}
+let diving=false;
 function diveIn(){
+  const target=document.getElementById('p-about');
   say('descending…',2200);
-  document.getElementById('p-about').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  if(reduced){target.scrollIntoView();return;}
+  if(diving)return;diving=true;
+  splash.classList.remove('go');void splash.offsetWidth;splash.classList.add('go');
+  // jump while the screen is under water, so it feels like sinking, not scrolling
+  setTimeout(()=>{root.style.scrollBehavior='auto';target.scrollIntoView();root.style.scrollBehavior='';},620);
+  setTimeout(()=>{splash.classList.remove('go');diving=false;},1500);
 }
 
 /* ---------- air & bottom time ---------- */
