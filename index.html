@@ -483,8 +483,20 @@
     </div>
     <canvas id="court-cv" aria-label="Basketball mini-game: drag back from the ball and release to shoot"></canvas>
     <div class="court-foot">
-      <p class="court-msg" id="court-msg" role="status" aria-live="polite"></p>
-      <p class="court-tip">drag back from the ball and let go. it's underwater, so the ball floats and the current pushes it a little.</p>
+      <div>
+        <p class="court-msg" id="court-msg" role="status" aria-live="polite"></p>
+        <p class="court-tip">drag back from the ball and let go. it's underwater, so the ball floats and the current pushes it a little.</p>
+      </div>
+      <figure class="chart">
+        <svg id="chart" viewBox="0 0 200 120" aria-label="Your shot chart">
+          <rect x="1" y="1" width="198" height="118" rx="6" fill="none" stroke="rgba(142,197,240,.25)"/>
+          <path d="M199 30 H170 V90 H199" fill="none" stroke="rgba(142,197,240,.25)"/>
+          <path d="M186 -65 A125 125 0 0 0 186 185" fill="none" stroke="rgba(142,197,240,.35)" stroke-dasharray="3 3"/>
+          <circle cx="186" cy="60" r="4" fill="none" stroke="#f08a3c" stroke-width="1.6"/>
+          <g id="chart-dots"></g>
+        </svg>
+        <figcaption id="chart-cap">your shot chart</figcaption>
+      </figure>
     </div>
   </div>
 </div>

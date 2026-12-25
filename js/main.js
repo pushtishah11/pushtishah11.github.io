@@ -409,7 +409,7 @@ function finishShot(){
   const ft=Math.round((RIM_F+30-shot.from)/PX_FT);
   att++;if(shot.made)mk++;
   localStorage.setItem('fgA',att);localStorage.setItem('fgM',mk);
-  recordShot&&recordShot(ft,shot.made);
+  recordShot(ft,shot.made);
   showFg();
   const kind=!shot.made?(shot.touched?'rimmed out.':shot.board?'off the glass, no good.':'airball. the current got it.')
     :(!shot.touched&&!shot.board?'swish.':shot.board?'bank shot.':'in off the rim.');
@@ -470,7 +470,28 @@ function drawCourt(){
   cc.restore();
   if(!shot&&!aim){cc.fillStyle='rgba(224,234,236,.55)';cc.font='12px IBM Plex Mono, monospace';cc.fillText('drag back from the ball ↶',Math.max(10,ball.x-40),ball.y-28);}
 }
-let recordShot=null;
+// shot chart: every attempt, plotted by distance and a random angle (top-down)
+let shots=[];try{shots=JSON.parse(localStorage.getItem('fgShots')||'[]');}catch(e){shots=[];}
+function drawChart(){
+  const g=$('chart-dots');g.innerHTML='';
+  let threes=0,threesM=0;
+  shots.forEach(s=>{
+    const r=s.ft*5.2,x=186-Math.cos(s.a)*r,y=60+Math.sin(s.a)*r;
+    if(s.ft>=24){threes++;if(s.m)threesM++;}
+    const c=document.createElementNS('http://www.w3.org/2000/svg',s.m?'circle':'path');
+    if(s.m){c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r','3.2');c.setAttribute('fill','#3fd0c0');}
+    else{c.setAttribute('d','M'+(x-2.6)+' '+(y-2.6)+' l5.2 5.2 M'+(x+2.6)+' '+(y-2.6)+' l-5.2 5.2');c.setAttribute('stroke','#e0674f');c.setAttribute('stroke-width','1.6');}
+    g.appendChild(c);
+  });
+  $('chart-cap').textContent=shots.length?'your shot chart · 3PT '+threesM+'/'+threes:'your shot chart';
+}
+function recordShot(ft,m){
+  shots.push({ft,m,a:(Math.random()-.5)*1.9});
+  if(shots.length>40)shots.shift();
+  localStorage.setItem('fgShots',JSON.stringify(shots));
+  drawChart();
+}
+drawChart();
 const shootBtn=$('shoot-btn');
 if(shootBtn)shootBtn.addEventListener('click',openCourt);
 showFg();
