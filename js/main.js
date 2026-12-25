@@ -84,7 +84,7 @@ const CMDS={
   contact:(p,after)=>goto('#/contact',p,after),
   resume:(p)=>{p('<span class="m">opening resume…</span>');window.open('resume/Pushti_Shah_Resume.pdf','_blank','noopener');},
   ls:(p)=>p('<span class="c">about/</span>  <span class="c">experience/</span>  <span class="c">projects/</span>  <span class="c">skills/</span>  <span class="c">beyond/</span>  <span class="c">contact/</span>  resume.pdf'),
-  'ls projects':(p)=>p('<span class="m">~/projects</span>\n  rag-search-engine/\n  thyma-dashboard/\n  leicester-city-analytics/\n  networking-followup-automation/\n  autotask-extension/\n  http-chat-server-c/\n  sha256-pwcrack-c/\n  skill-clustering-engine/'),
+  'ls projects':(p)=>p('<span class="m">~/projects</span>\n  nba-game-predictor/\n  visual-fashion-recommender/\n  rag-search-engine/\n  thyma/\n  leicester-city-analytics/\n  networking-followup-automation/\n  autotask-extension/\n  http-chat-server-c/\n  sha256-pwcrack-c/\n  skill-clustering-engine/'),
   'cat resume':(p)=>CMDS.resume(p),
   'cat resume.pdf':(p)=>CMDS.resume(p),
   'sudo hire pushti':(p)=>p('<span class="m">[sudo] password for recruiter: ********</span>\n<span class="p">access granted.</span> sending offer letter to pushah@ucsd.edu…'),
