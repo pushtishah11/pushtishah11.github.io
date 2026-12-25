@@ -390,7 +390,7 @@
         <div class="k">hoops</div>
         <h3>Basketball: Go Warriors! 🏀</h3>
         <p>Golden State faithful. I've played basketball at the national level, and these days it's pick-up games when I can, League Pass when I can't. Yes, I have opinions about pace-and-space, and yes, I built <a href="https://pushtishah11.github.io/nba-game-predictor/" target="_blank" rel="noopener">a model that picks NBA games</a> to back them up.</p>
-        <button class="shoot-btn" id="shoot-btn" type="button">🏀 take a shot <span id="fg">0/0</span></button>
+        <button class="shoot-btn" id="shoot-btn" type="button">🏀 shoot around <span id="fg">0/0</span></button>
         <div class="photo"><img src="photos/hoops.jpg" alt="Pushti taking a jump shot during a basketball game" loading="lazy"></div>
       </div>
 
@@ -447,6 +447,7 @@
         <div><span>specimens found</span><b id="lb-spec">0/0</b></div>
         <div><span>shots made</span><b id="lb-shots">0/0</b></div>
       </div>
+      <div class="lb-strip" id="lb-strip" aria-label="Specimens you found"></div>
       <p class="lb-note" id="lb-note"></p>
       <div class="lb-stamp" aria-hidden="true">logged<br>✓</div>
     </div>
@@ -466,6 +467,7 @@
   <div class="dc-depth"><b id="depth-n">0.0</b><small>m</small></div>
   <div class="dc-meta"><span><span class="dc-l">temp</span> <b id="temp-n">22</b>°C</span><span><span class="dc-l">found</span> <b id="spec-n">0/0</b></span></div>
   <div class="dc-air"><span class="dc-l">air</span><span class="air-bar"><i id="air-fill"></i></span><b id="air-n">200</b></div>
+  <div class="dc-strip" id="dc-strip" aria-label="Specimens found"></div>
   <div class="dc-msg" id="dc-msg" role="status" aria-live="polite"></div>
   <div class="dc-btns">
     <button type="button" id="torch-btn" aria-pressed="false">torch</button>
@@ -473,6 +475,33 @@
   </div>
 </aside>
 <nav class="rail" aria-label="Depth rail"><div class="rail-line"><span class="diver" id="diver"></span></div><div id="rail-ticks"></div></nav>
+
+<div class="court" id="court" role="dialog" aria-modal="true" aria-labelledby="court-title" hidden>
+  <div class="court-box">
+    <div class="court-head">
+      <b id="court-title">pool court · 15 m</b>
+      <span id="court-fg">FG 0/0</span>
+      <button type="button" id="court-close" aria-label="Close the court">esc ✕</button>
+    </div>
+    <canvas id="court-cv" aria-label="Basketball mini-game: drag back from the ball and release to shoot"></canvas>
+    <div class="court-foot">
+      <div>
+        <p class="court-msg" id="court-msg" role="status" aria-live="polite"></p>
+        <p class="court-tip">drag back from the ball and let go. it's underwater, so the ball floats and the current pushes it a little.</p>
+      </div>
+      <figure class="chart">
+        <svg id="chart" viewBox="0 0 200 120" aria-label="Your shot chart">
+          <rect x="1" y="1" width="198" height="118" rx="6" fill="none" stroke="rgba(142,197,240,.25)"/>
+          <path d="M199 30 H170 V90 H199" fill="none" stroke="rgba(142,197,240,.25)"/>
+          <path d="M186 -65 A125 125 0 0 0 186 185" fill="none" stroke="rgba(142,197,240,.35)" stroke-dasharray="3 3"/>
+          <circle cx="186" cy="60" r="4" fill="none" stroke="#f08a3c" stroke-width="1.6"/>
+          <g id="chart-dots"></g>
+        </svg>
+        <figcaption id="chart-cap">your shot chart</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>

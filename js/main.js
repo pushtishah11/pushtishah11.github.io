@@ -72,7 +72,7 @@ function typeLine(html,cmd,done){
 
 function goto(h,print,after){print('<span class="m">opening ~'+h.replace('#/','/')+'…</span>');setTimeout(()=>{navigate(h);after&&after();},350);}
 const CMDS={
-  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">ascend</span>      - back to the surface\n  <span class="c">torch</span>       - toggle your dive light\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">shoot</span>       - take a shot\n  <span class="c">clear</span>       - clear terminal'),
+  help:(p)=>p('<span class="m">available commands:</span>\n  <span class="c">whoami</span>      - who is this\n  <span class="c">now</span>         - what I\'m doing currently\n  <span class="c">home</span>        - back to start\n  <span class="c">about</span>       - the longer story\n  <span class="c">projects</span>    - jump to projects\n  <span class="c">experience</span>  - jump to experience\n  <span class="c">skills</span>      - the toolbox\n  <span class="c">beyond</span>      - life outside the editor\n  <span class="c">contact</span>     - how to reach me\n  <span class="c">resume</span>      - download my resume\n  <span class="c">ls</span>          - what\'s in here\n  <span class="c">dive</span>        - take a dive\n  <span class="c">ascend</span>      - back to the surface\n  <span class="c">torch</span>       - toggle your dive light\n  <span class="c">warriors</span>    - go dubs\n  <span class="c">shoot</span>       - open the pool court\n  <span class="c">clear</span>       - clear terminal'),
   whoami:(p)=>p('Pushti Shah, AI engineer. Math–CS @ UC San Diego \'27. I build retrieval systems, ML pipelines, and products that ship.'),
   now:(p)=>p('<span class="p">Tutor, DSC 198 @ UC San Diego</span>, Fall 2026 to present. Previously AI Engineering Intern @ Paramount / CBS News (NYC, summer 2026).'),
   home:(p,after)=>goto('#/',p,after),
@@ -91,7 +91,7 @@ const CMDS={
   ascend:(p)=>{p('<span class="m">ascending slowly… safety stop at 5 m</span>');ascend();},
   torch:(p)=>{p(setTorch()?'torch on. move your cursor around down deep.':'torch off.');},
   warriors:(p)=>p('Dub Nation forever. Go Warriors! 🏀 (try `shoot`)'),
-  shoot:(p)=>{const m=shoot(null);p(m?'<span class="p">swish.</span> '+fgText()+' (underwater, no less)':'<span class="m">rimmed out.</span> '+fgText()+'. run it back?');},
+  shoot:(p,after)=>{p('<span class="m">opening the pool court…</span> drag back from the ball and let go.');setTimeout(()=>{after&&after();openCourt();},300);},
   dive:(p)=>{
     const steps=['<span class="m">checking gear… tank ok, regulator ok</span>','descending…','  5 m  · sunlight starts to fade','  10 m · it gets colder and quieter','  18 m · max depth for Open Water. stay calm, breathe slow','<span class="p">ascending slowly… surface. all good.</span>'];
     steps.forEach((s,i)=>setTimeout(()=>p(s),reduced?0:i*450));
@@ -323,10 +323,28 @@ function discover(c){
   c.classList.add('found','just-found');
   found++;
   specEl.textContent=found+'/'+specs.length;
+  lightStrips();
   const name=c.querySelector('h3').textContent.split(':')[0];
   say(found===specs.length?'full survey: every specimen found 🐙':'new specimen: '+name);
   if(found===specs.length)burst(innerWidth/2,innerHeight/2,26);
 }
+// sticker strip: a silhouette per specimen that lights up when found
+const strips=[];
+function buildStrip(el,size){
+  const items=specs.map((c,i)=>{
+    const src=c.querySelector('.spec-art svg,.spec-icon');
+    const b=document.createElement('button');b.type='button';b.className='sticker';
+    const name=c.querySelector('h3').textContent.split(':')[0];
+    b.setAttribute('aria-label',name+' (not found yet)');b.title=name;
+    if(src){const svg=src.cloneNode(true);svg.removeAttribute('class');svg.setAttribute('width',size);svg.setAttribute('height',size);b.appendChild(svg);}
+    b.addEventListener('click',()=>{c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
+    el.appendChild(b);return b;
+  });
+  strips.push(items);
+}
+function lightStrips(){specs.forEach((c,i)=>{const on=c.classList.contains('found');strips.forEach(items=>{const b=items[i];if(b.classList.contains('lit')!==on){b.classList.toggle('lit',on);b.setAttribute('aria-label',b.title+(on?' (found)':' (not found yet)'));}});});}
+buildStrip($('dc-strip'),13);
+buildStrip($('lb-strip'),26);
 const seen=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){seen.set(e.target,setTimeout(()=>discover(e.target),900));}
@@ -334,45 +352,167 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.75});
 specs.forEach(c=>io.observe(c));
 
-/* ---------- hoops easter egg ---------- */
+/* ---------- hoops: an underwater pool court ---------- */
 let att=+(localStorage.getItem('fgA')||0),mk=+(localStorage.getItem('fgM')||0);
 function fgText(){return mk+'/'+att;}
 const fgEl=$('fg');
-function showFg(){if(fgEl)fgEl.textContent=fgText()+(att?' · '+Math.round(mk/att*100)+'%':'');}
-showFg();
-const HOOP='<svg viewBox="0 0 90 80"><rect x="10" y="0" width="70" height="44" rx="3" fill="rgba(255,255,255,.12)" stroke="#e0eaec" stroke-width="2"/><rect x="32" y="16" width="26" height="20" fill="none" stroke="#e0eaec" stroke-width="2"/><g stroke="#e0eaec" stroke-width="1.4" opacity=".8"><path d="M27 46 L33 74 M37 46 L39 74 M45 46 L45 74 M53 46 L51 74 M63 46 L57 74 M30 58 H60 M33 70 H57"/></g><ellipse cx="45" cy="46" rx="20" ry="4" fill="none" stroke="#f08a3c" stroke-width="3.5"/></svg>';
-function shoot(fromEl){
-  const make=Math.random()<.62;
-  att++;if(make)mk++;
-  localStorage.setItem('fgA',att);localStorage.setItem('fgM',mk);
-  showFg();
-  const r=fromEl?fromEl.getBoundingClientRect():{left:60,top:innerHeight-120,width:0};
-  const sx=r.left+r.width/2,sy=r.top;
-  const hx=Math.min(innerWidth-70,sx+(innerWidth>700?300:120)),hy=Math.max(110,sy-240);
-  const label=document.createElement('div');label.className='swish'+(make?'':' miss');
-  label.textContent=make?'swish.':'rimmed out.';
-  label.style.left=(hx-40)+'px';label.style.top=(hy-70)+'px';
-  if(reduced){document.body.appendChild(label);setTimeout(()=>label.remove(),1400);return make;}
-  const hoop=document.createElement('div');hoop.className='hoop';hoop.innerHTML=HOOP;
-  hoop.style.left=(hx-45)+'px';hoop.style.top=(hy-46)+'px';
-  const ball=document.createElement('div');ball.className='ball';ball.textContent='🏀';
-  document.body.append(hoop,ball);
-  const ex=make?hx:hx+(Math.random()<.5?-22:22),ey=hy-10,apex=170,frames=[];
-  for(let k=0;k<=24;k++){const u=k/24;frames.push({transform:'translate('+(sx+(ex-sx)*u-17)+'px,'+(sy+(ey-sy)*u-4*apex*u*(1-u)-17)+'px) rotate('+(u*540)+'deg)'});}
-  const dir=ex<hx?-1:1;
-  frames.push(make?{transform:'translate('+(ex-17)+'px,'+(ey+70)+'px) rotate(600deg)',opacity:1}
-                  :{transform:'translate('+(ex-17+dir*90)+'px,'+(ey+150)+'px) rotate(700deg)',opacity:0});
-  // slower than on land: it's underwater
-  ball.animate(frames,{duration:1500,easing:'linear',fill:'forwards'}).onfinish=()=>{
-    document.body.appendChild(label);
-    if(make)burst(hx,hy+20,12);
-    setTimeout(()=>{ball.remove();hoop.style.opacity=0;label.remove();},1100);
-    setTimeout(()=>hoop.remove(),1500);
-  };
-  return make;
+function showFg(){
+  const t=fgText()+(att?' · '+Math.round(mk/att*100)+'%':'');
+  if(fgEl)fgEl.textContent=t;
+  $('court-fg').textContent='FG '+t;
 }
+const court=$('court'),ccv=$('court-cv'),cc=ccv.getContext('2d'),courtMsg=$('court-msg');
+const CW=720,CH=420,FLOOR=396,RIM_Y=170,RIM_F=556,RIM_B=616,BB_X=628,BB_TOP=96,BB_BOT=196,BR=13,PX_FT=17;
+const G=640,DRAG=.38,REST=.55; // underwater: lighter gravity, water drag
+let ball=null,aim=null,shot=null,courtRAF=0,lastT=0,courtOpen=false;
+function sizeCourt(){const d=Math.min(2,devicePixelRatio||1);ccv.width=CW*d;ccv.height=CH*d;cc.setTransform(d,0,0,d,0,0);}
+function newSpot(){
+  const x=70+Math.random()*(RIM_F-170);
+  ball={x,y:FLOOR-BR,vx:0,vy:0,rot:0,trail:[]};shot=null;
+  const ft=Math.round((RIM_F+30-x)/PX_FT);
+  courtMsg.textContent='new spot · '+ft+' ft'+(ft>=24?' (that\u2019s a three)':'');
+}
+function openCourt(){
+  court.hidden=false;courtOpen=true;sizeCourt();newSpot();
+  document.body.classList.add('court-open');
+  $('court-close').focus();
+  lastT=performance.now();cancelAnimationFrame(courtRAF);courtRAF=requestAnimationFrame(courtLoop);
+}
+function closeCourt(){court.hidden=true;courtOpen=false;cancelAnimationFrame(courtRAF);document.body.classList.remove('court-open');if(shootBtn)shootBtn.focus();}
+$('court-close').addEventListener('click',closeCourt);
+court.addEventListener('click',e=>{if(e.target===court)closeCourt();});
+document.addEventListener('keydown',e=>{if(courtOpen&&e.key==='Escape'){e.stopPropagation();closeCourt();}},true);
+
+function toCourt(e){const r=ccv.getBoundingClientRect();return {x:(e.clientX-r.left)*CW/r.width,y:(e.clientY-r.top)*CH/r.height};}
+ccv.addEventListener('pointerdown',e=>{
+  if(shot)return;
+  const p=toCourt(e);
+  if(Math.hypot(p.x-ball.x,p.y-ball.y)>70)return;
+  aim={x:p.x,y:p.y};ccv.setPointerCapture(e.pointerId);
+});
+ccv.addEventListener('pointermove',e=>{if(aim){const p=toCourt(e);aim.x=p.x;aim.y=p.y;}});
+ccv.addEventListener('pointerup',e=>{
+  if(!aim)return;
+  let vx=(ball.x-aim.x)*4.4,vy=(ball.y-aim.y)*4.4;
+  const sp=Math.hypot(vx,vy),MAX=980;
+  if(sp>MAX){vx*=MAX/sp;vy*=MAX/sp;}
+  aim=null;
+  if(sp<60)return; // too gentle, treat as a tap
+  ball.vx=vx;ball.vy=vy;
+  shot={t:0,made:false,touched:false,board:false,from:ball.x,drift:(Math.random()-.5)*40,done:false};
+  courtMsg.textContent='';
+});
+
+function hitPoint(px,py){
+  const dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy),min=BR+3;
+  if(d>=min||d===0)return false;
+  const nx=dx/d,ny=dy/d;ball.x=px+nx*min;ball.y=py+ny*min;
+  const vn=ball.vx*nx+ball.vy*ny;
+  if(vn<0){ball.vx-=(1+REST)*vn*nx;ball.vy-=(1+REST)*vn*ny;}
+  return true;
+}
+function step(dt){
+  const py=ball.y;
+  ball.vy+=G*dt;ball.vx+=shot.drift*dt;
+  ball.vx*=1-DRAG*dt;ball.vy*=1-DRAG*dt;
+  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.rot+=ball.vx*dt/BR;
+  if(hitPoint(RIM_F,RIM_Y)||hitPoint(RIM_B,RIM_Y))shot.touched=true;
+  if(ball.x+BR>BB_X&&ball.x<BB_X+10&&ball.y>BB_TOP&&ball.y<BB_BOT){ball.x=BB_X-BR;ball.vx=-Math.abs(ball.vx)*.6;shot.board=true;}
+  if(!shot.made&&py<RIM_Y&&ball.y>=RIM_Y&&ball.x>RIM_F+2&&ball.x<RIM_B-2&&ball.vy>0){shot.made=true;}
+  if(ball.y>FLOOR-BR){ball.y=FLOOR-BR;ball.vy*=-.45;ball.vx*=.75;}
+  if(ball.x<BR){ball.x=BR;ball.vx=Math.abs(ball.vx)*.5;}
+}
+function finishShot(){
+  shot.done=true;
+  const ft=Math.round((RIM_F+30-shot.from)/PX_FT);
+  att++;if(shot.made)mk++;
+  localStorage.setItem('fgA',att);localStorage.setItem('fgM',mk);
+  recordShot(ft,shot.made);
+  showFg();
+  const kind=!shot.made?(shot.touched?'rimmed out.':shot.board?'off the glass, no good.':'airball. the current got it.')
+    :(!shot.touched&&!shot.board?'swish.':shot.board?'bank shot.':'in off the rim.');
+  courtMsg.textContent=kind+(shot.made&&ft>=24?' that\u2019s a three.':'');
+  if(shot.made&&!reduced)burst(innerWidth/2,innerHeight/2,10);
+  setTimeout(()=>{if(courtOpen)newSpot();},1300);
+}
+function courtLoop(now){
+  const dt=Math.min(.033,(now-lastT)/1000);lastT=now;
+  if(shot&&!shot.done){
+    for(let i=0;i<4;i++)step(dt/4);
+    shot.t+=dt;
+    if(!reduced&&Math.random()<.5)ball.trail.push({x:ball.x,y:ball.y,r:1.5+Math.random()*2.5,l:1});
+    const resting=ball.y>=FLOOR-BR-1&&Math.hypot(ball.vx,ball.vy)<40;
+    if(resting||shot.t>5||ball.x>CW+40)finishShot();
+  }
+  drawCourt();
+  courtRAF=requestAnimationFrame(courtLoop);
+}
+function drawCourt(){
+  const g=cc.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#0c4253');g.addColorStop(1,'#061a24');
+  cc.fillStyle=g;cc.fillRect(0,0,CW,CH);
+  // light rays
+  cc.fillStyle='rgba(150,235,230,.05)';
+  for(let i=0;i<5;i++){cc.beginPath();cc.moveTo(80+i*150,0);cc.lineTo(140+i*150,0);cc.lineTo(40+i*150,CH);cc.lineTo(0+i*150,CH);cc.fill();}
+  // floor + three-point mark
+  cc.fillStyle='#0a2a35';cc.fillRect(0,FLOOR,CW,CH-FLOOR);
+  cc.strokeStyle='rgba(142,197,240,.35)';cc.setLineDash([4,6]);cc.beginPath();
+  const three=RIM_F+30-24*PX_FT;cc.moveTo(three,FLOOR+2);cc.lineTo(three,FLOOR+18);cc.stroke();cc.setLineDash([]);
+  cc.fillStyle='rgba(142,197,240,.5)';cc.font='11px IBM Plex Mono, monospace';cc.fillText('3PT',three-12,FLOOR+20);
+  // backboard, pole, square
+  cc.fillStyle='#0f3a48';cc.fillRect(BB_X+10,BB_TOP+30,8,FLOOR-BB_TOP-30);
+  cc.fillStyle='rgba(255,255,255,.10)';cc.strokeStyle='#e0eaec';cc.lineWidth=2.5;
+  cc.fillRect(BB_X,BB_TOP,10,BB_BOT-BB_TOP);cc.strokeRect(BB_X,BB_TOP,10,BB_BOT-BB_TOP);
+  // net
+  cc.strokeStyle='rgba(224,234,236,.7)';cc.lineWidth=1.3;cc.beginPath();
+  for(let i=0;i<=4;i++){const x=RIM_F+i*(RIM_B-RIM_F)/4;cc.moveTo(x,RIM_Y);cc.lineTo(RIM_F+10+i*(RIM_B-RIM_F-20)/4,RIM_Y+40);}
+  cc.moveTo(RIM_F+4,RIM_Y+14);cc.lineTo(RIM_B-4,RIM_Y+14);cc.moveTo(RIM_F+8,RIM_Y+28);cc.lineTo(RIM_B-8,RIM_Y+28);cc.stroke();
+  // rim
+  cc.strokeStyle='#f08a3c';cc.lineWidth=4;cc.beginPath();cc.moveTo(RIM_F,RIM_Y);cc.lineTo(BB_X,RIM_Y);cc.stroke();
+  // bubbles behind the ball
+  for(let i=ball.trail.length-1;i>=0;i--){const b=ball.trail[i];b.y-=.6;b.l-=.02;if(b.l<=0){ball.trail.splice(i,1);continue;}
+    cc.strokeStyle='rgba(200,250,245,'+b.l*.7+')';cc.lineWidth=1;cc.beginPath();cc.arc(b.x,b.y,b.r,0,6.28);cc.stroke();}
+  // aim
+  if(aim){
+    const dx=ball.x-aim.x,dy=ball.y-aim.y,pw=Math.min(1,Math.hypot(dx,dy)*4.4/980);
+    cc.strokeStyle='rgba(63,208,192,.9)';cc.lineWidth=2;cc.setLineDash([6,6]);cc.beginPath();
+    cc.moveTo(ball.x,ball.y);cc.lineTo(ball.x+dx*.9,ball.y+dy*.9);cc.stroke();cc.setLineDash([]);
+    cc.strokeStyle='rgba(63,208,192,.35)';cc.beginPath();cc.arc(ball.x,ball.y,BR+8,-1.57,-1.57+pw*6.28);cc.lineWidth=3;cc.stroke();
+  }
+  // ball
+  cc.save();cc.translate(ball.x,ball.y);cc.rotate(ball.rot);
+  cc.fillStyle='#e07a34';cc.beginPath();cc.arc(0,0,BR,0,6.28);cc.fill();
+  cc.strokeStyle='#5a2a10';cc.lineWidth=1.4;cc.beginPath();
+  cc.moveTo(-BR,0);cc.lineTo(BR,0);cc.moveTo(0,-BR);cc.lineTo(0,BR);
+  cc.moveTo(-BR*.7,-BR*.7);cc.quadraticCurveTo(-BR*.15,0,-BR*.7,BR*.7);
+  cc.moveTo(BR*.7,-BR*.7);cc.quadraticCurveTo(BR*.15,0,BR*.7,BR*.7);cc.stroke();
+  cc.restore();
+  if(!shot&&!aim){cc.fillStyle='rgba(224,234,236,.55)';cc.font='12px IBM Plex Mono, monospace';cc.fillText('drag back from the ball ↶',Math.max(10,ball.x-40),ball.y-28);}
+}
+// shot chart: every attempt, plotted by distance and a random angle (top-down)
+let shots=[];try{shots=JSON.parse(localStorage.getItem('fgShots')||'[]');}catch(e){shots=[];}
+function drawChart(){
+  const g=$('chart-dots');g.innerHTML='';
+  let threes=0,threesM=0;
+  shots.forEach(s=>{
+    const r=s.ft*5.2,x=186-Math.cos(s.a)*r,y=60+Math.sin(s.a)*r;
+    if(s.ft>=24){threes++;if(s.m)threesM++;}
+    const c=document.createElementNS('http://www.w3.org/2000/svg',s.m?'circle':'path');
+    if(s.m){c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r','3.2');c.setAttribute('fill','#3fd0c0');}
+    else{c.setAttribute('d','M'+(x-2.6)+' '+(y-2.6)+' l5.2 5.2 M'+(x+2.6)+' '+(y-2.6)+' l-5.2 5.2');c.setAttribute('stroke','#e0674f');c.setAttribute('stroke-width','1.6');}
+    g.appendChild(c);
+  });
+  $('chart-cap').textContent=shots.length?'your shot chart · 3PT '+threesM+'/'+threes:'your shot chart';
+}
+function recordShot(ft,m){
+  shots.push({ft,m,a:(Math.random()-.5)*1.9});
+  if(shots.length>40)shots.shift();
+  localStorage.setItem('fgShots',JSON.stringify(shots));
+  drawChart();
+}
+drawChart();
 const shootBtn=$('shoot-btn');
-if(shootBtn)shootBtn.addEventListener('click',()=>shoot(shootBtn));
+if(shootBtn)shootBtn.addEventListener('click',openCourt);
+showFg();
 
 /* ---------- the visitor's dive log ---------- */
 const logbook=$('logbook');
@@ -386,7 +526,7 @@ function fillLog(){
   const miss=specs.length-found;
   $('lb-note').textContent=miss===0
     ?"full survey. you've seen everything down here, so the only thing left is to say hi."
-    :'you swam past '+miss+' specimen'+(miss>1?'s':'')+' on the way down. they\u2019re back at the drop-off (9 m), or just ask me about them.';
+    :'you swam past '+miss+' specimen'+(miss>1?'s':'')+'. the faint ones above are still down there: tap one to swim back, or just ask me about them.';
 }
 new IntersectionObserver(es=>es.forEach(e=>{
   logVisible=e.isIntersecting;
