@@ -344,6 +344,7 @@ function buildStrip(el,size){
 }
 function lightStrips(){specs.forEach((c,i)=>{const on=c.classList.contains('found');strips.forEach(items=>{const b=items[i];if(b.classList.contains('lit')!==on){b.classList.toggle('lit',on);b.setAttribute('aria-label',b.title+(on?' (found)':' (not found yet)'));}});});}
 buildStrip($('dc-strip'),13);
+buildStrip($('lb-strip'),26);
 const seen=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){seen.set(e.target,setTimeout(()=>discover(e.target),900));}
@@ -525,7 +526,7 @@ function fillLog(){
   const miss=specs.length-found;
   $('lb-note').textContent=miss===0
     ?"full survey. you've seen everything down here, so the only thing left is to say hi."
-    :'you swam past '+miss+' specimen'+(miss>1?'s':'')+' on the way down. they\u2019re back at the drop-off (9 m), or just ask me about them.';
+    :'you swam past '+miss+' specimen'+(miss>1?'s':'')+'. the faint ones above are still down there: tap one to swim back, or just ask me about them.';
 }
 new IntersectionObserver(es=>es.forEach(e=>{
   logVisible=e.isIntersecting;

@@ -465,3 +465,7 @@ body.court-open{overflow:hidden}
 @keyframes pop{from{transform:scale(1.8)}to{transform:none}}
 @media (max-width:640px){.dc-strip{display:none}}
 @media (prefers-reduced-motion:reduce){.sticker.lit svg{animation:none}}
+.lb-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);max-width:calc(100% - 90px)}
+.lb-strip .sticker{padding:4px;border-radius:8px}
+.lb-strip .sticker .ink{stroke-width:1.6px}
+@media (max-width:480px){.lb-strip{max-width:100%}}
