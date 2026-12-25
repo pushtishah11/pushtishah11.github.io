@@ -239,5 +239,24 @@ function say(text,ms=2600){msgEl.textContent=text;msgEl.classList.add('show');cl
 function ascend(){say('ascending slowly… safety stop at 5 m',3000);window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});}
 $('ascend-btn').addEventListener('click',ascend);
 
+/* ---------- air & bottom time ---------- */
+const airFill=$('air-fill'),airEl=$('air-n');
+let air=200,bottom=0,lowWarned=false,outWarned=false;
+setInterval(()=>{
+  if(document.hidden)return;
+  if(depth>.5){
+    bottom++;
+    air=Math.max(0,air-(.5+depth*.05));
+    if(air<50&&!lowWarned){lowWarned=true;say('low on air · ascend, or just email me',6000);}
+    if(air===0&&!outWarned){outWarned=true;say("out of air. good thing this is a website",6000);}
+  } else {
+    air=Math.min(200,air+12);
+    if(air>120){lowWarned=false;outWarned=false;}
+  }
+  airEl.textContent=Math.round(air);
+  airFill.style.width=(air/2)+'%';
+  dc.classList.toggle('low',air<50);
+},1000);
+
 /* ---------- boot ---------- */
 measure();update();
