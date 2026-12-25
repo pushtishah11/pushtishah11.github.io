@@ -419,3 +419,14 @@ body.torch-on #torch{opacity:var(--dark,0)}
   .nav-links a{flex:none}
 }
 
+
+/* ---------- specimen art: bioluminescent line drawings ---------- */
+.spec-art{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;color:var(--accent);
+  background:radial-gradient(circle,rgba(63,208,192,.09),transparent 68%)}
+.spec-art svg{width:100%;height:auto;overflow:visible;transition:filter .8s}
+.ink{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.2;transition:opacity .6s}
+.found .ink{opacity:1;animation:draw 1.9s cubic-bezier(.45,.1,.2,1) both}
+.found .spec-art svg{filter:drop-shadow(0 0 6px rgba(63,208,192,.65));animation:biolight 4s ease-in-out 2s infinite alternate}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes biolight{from{filter:drop-shadow(0 0 4px rgba(63,208,192,.45))}to{filter:drop-shadow(0 0 12px rgba(63,208,192,.85))}}
+@media (prefers-reduced-motion:reduce){.found .ink,.found .spec-art svg{animation:none}}
