@@ -37,7 +37,9 @@ window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#/"]');
   if(!a||e.metaKey||e.ctrlKey)return;
-  e.preventDefault();navigate(a.getAttribute('href'));
+  e.preventDefault();
+  if(a.hasAttribute('data-dive')){diveIn();return;}
+  navigate(a.getAttribute('href'));
 });
 route();
 
@@ -92,9 +94,9 @@ const CMDS={
   torch:(p)=>{p(setTorch()?'torch on. move your cursor around down deep.':'torch off.');},
   warriors:(p)=>p('Dub Nation forever. Go Warriors! 🏀 (try `shoot`)'),
   shoot:(p,after)=>{p('<span class="m">opening the pool court…</span> drag back from the ball and let go.');setTimeout(()=>{after&&after();openCourt();},300);},
-  dive:(p)=>{
-    const steps=['<span class="m">checking gear… tank ok, regulator ok</span>','descending…','  5 m  · sunlight starts to fade','  10 m · it gets colder and quieter','  18 m · max depth for Open Water. stay calm, breathe slow','<span class="p">ascending slowly… surface. all good.</span>'];
-    steps.forEach((s,i)=>setTimeout(()=>p(s),reduced?0:i*450));
+  dive:(p,after)=>{
+    p('<span class="m">checking gear… tank ok, regulator ok</span>');
+    setTimeout(()=>{p('<span class="p">descending…</span>');after&&after();diveIn();},reduced?0:450);
   },
   clear:(p,_,el)=>{el.innerHTML='';}
 };
@@ -108,7 +110,7 @@ function runCmd(v,el,after){
 input.addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;
   const v=input.value.trim().toLowerCase();
-  if(!v)return;
+  if(!v){runCmd('dive',out);return;} // empty enter = dive in
   runCmd(v,out);
   input.value='';
 });
@@ -148,7 +150,7 @@ typeLine('Pushti Shah, AI engineer.\n<span class="m">Math–CS @ UC San Diego ·
   setTimeout(()=>{
     typeLine('<span class="p">Tutor, DSC 198 @ UC San Diego</span> <span class="m">· fall 2026 – present</span>\n<span class="m">prev: AI Engineering Intern @ Paramount / CBS News · LLM extraction, risk scoring & video indexing</span>',
      'now',()=>{
-       setTimeout(()=>line('<span class="m">type `help` to explore ↴</span>'),400);
+       setTimeout(()=>line('<span class="m">type</span> <span class="c">dive</span> <span class="m">or press enter to descend ↴ · `help` for everything else</span>'),400);
      });
   },500);
 });
@@ -240,6 +242,12 @@ function say(text,ms=2600){msgEl.textContent=text;msgEl.classList.add('show');cl
 
 function ascend(){say('ascending slowly… safety stop at 5 m',3000);window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});}
 $('ascend-btn').addEventListener('click',ascend);
+
+// the way in: from the surface terminal down to the first zone
+function diveIn(){
+  say('descending…',2200);
+  document.getElementById('p-about').scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
 
 /* ---------- air & bottom time ---------- */
 const airFill=$('air-fill'),airEl=$('air-n');
