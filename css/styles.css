@@ -276,3 +276,15 @@ footer{background:#05101a;border-top:none;margin-top:-1px}
 #torch{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:0;transition:opacity .5s;
   background:radial-gradient(circle 260px at var(--mx,50%) var(--my,50%),transparent 0,transparent 55%,rgba(1,4,8,.72) 100%)}
 body.torch-on #torch{opacity:var(--dark,0)}
+/* ---------- specimens (projects) ---------- */
+#p-proj .card{overflow:hidden;--gx:50%;--gy:50%}
+#p-proj .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(340px circle at var(--gx) var(--gy),rgba(63,208,192,.16),transparent 60%)}
+#p-proj .card:hover::before{opacity:1}
+#p-proj .card:hover{border-color:rgba(63,208,192,.45)}
+.spec-id{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;transition:color .4s}
+.card.found{border-color:rgba(63,208,192,.3);box-shadow:0 0 0 1px rgba(63,208,192,.08),0 0 38px -12px rgba(63,208,192,.55)}
+.card.found .spec-id{color:var(--accent)}
+.card.just-found{animation:biolum 1.2s ease-out}
+@keyframes biolum{0%{box-shadow:0 0 0 0 rgba(63,208,192,.7),0 0 0 0 rgba(63,208,192,.4)}100%{box-shadow:0 0 0 1px rgba(63,208,192,.08),0 0 38px -12px rgba(63,208,192,.55)}}
+
