@@ -390,7 +390,7 @@
         <div class="k">hoops</div>
         <h3>Basketball: Go Warriors! 🏀</h3>
         <p>Golden State faithful. I've played basketball at the national level, and these days it's pick-up games when I can, League Pass when I can't. Yes, I have opinions about pace-and-space, and yes, I built <a href="https://pushtishah11.github.io/nba-game-predictor/" target="_blank" rel="noopener">a model that picks NBA games</a> to back them up.</p>
-        <button class="shoot-btn" id="shoot-btn" type="button">🏀 take a shot <span id="fg">0/0</span></button>
+        <button class="shoot-btn" id="shoot-btn" type="button">🏀 shoot around <span id="fg">0/0</span></button>
         <div class="photo"><img src="photos/hoops.jpg" alt="Pushti taking a jump shot during a basketball game" loading="lazy"></div>
       </div>
 
@@ -473,6 +473,21 @@
   </div>
 </aside>
 <nav class="rail" aria-label="Depth rail"><div class="rail-line"><span class="diver" id="diver"></span></div><div id="rail-ticks"></div></nav>
+
+<div class="court" id="court" role="dialog" aria-modal="true" aria-labelledby="court-title" hidden>
+  <div class="court-box">
+    <div class="court-head">
+      <b id="court-title">pool court · 15 m</b>
+      <span id="court-fg">FG 0/0</span>
+      <button type="button" id="court-close" aria-label="Close the court">esc ✕</button>
+    </div>
+    <canvas id="court-cv" aria-label="Basketball mini-game: drag back from the ball and release to shoot"></canvas>
+    <div class="court-foot">
+      <p class="court-msg" id="court-msg" role="status" aria-live="polite"></p>
+      <p class="court-tip">drag back from the ball and let go. it's underwater, so the ball floats and the current pushes it a little.</p>
+    </div>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>
